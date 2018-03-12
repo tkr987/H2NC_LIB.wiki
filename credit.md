@@ -1,4 +1,4 @@
-* Kizuna AI (user graphic)<br>
+* Kizuna AI ©Kizuna AI (user graphic)<br>
 https://kizunaai.com/
 * MMD Motion <br>
 http://www.nicovideo.jp/watch/sm29445973
