@@ -1,0 +1,67 @@
+基底クラスのH2NLIB::NyaUserを継承してヘッダファイルを作成する。画像の表示をするためにH2NLIB::GraphicPropertyX4型の変数をメンバに加える。GraphicPropertyXはグラフィックの描画や画像のロードなどに利用することが出来る(詳細はNyaGraphicの項目を参照)。
+
+<pre><code>#pragma once
+
+#include "h2nlib.h"
+
+class TeemoUser : public H2NLIB::NyaUser
+{
+public:
+	H2NLIB::GraphicPropertyX4* gpx_;
+	TeemoUser();
+	~TeemoUser();
+	void MissionRun(void);
+};</code></pre>
+
+NyaMissionクラスは1つのメンバ関数を持つ。
+* virtual void MissionRun(void) = 0;
+
+MissionRun関数にはミッション中にユーザーが操作するキャラの処理を記述する(正確にはイベントeEVENT::MISSION_RUNにてユーザーが操作するキャラの処理を記述することになる。eEVENTの詳細はNyaEnumの項目を参照)。
+
+GraphicPropertyX4クラスは様々なメンバを持っているが、最低3つの変数の値を設定すれば画像の描画をすることが出来るようになる。
+* draw_grid_cx;　描画中心X座標
+* draw_grid_cy;　描画中心Y座標
+* file_;　ロードした画像ファイルを格納する変数
+file_変数に画像をロードするにはNyaGraphic::LoadGraphicFile()を利用する。
+
+<pre><code>#include "TeemoUser.h"
+
+using namespace H2NLIB;
+
+TeemoUser::TeemoUser()
+{
+	gpx_ = new GraphicPropertyX4;
+	gpx_->draw_grid_cx_ = 100;
+	gpx_->draw_grid_cy_ = 500;
+	NyaGraphic::LoadGraphicFile("img/teemo.png", &gpx_->file_);
+}
+
+TeemoUser::~TeemoUser()
+{
+	delete gpx_;
+	gpx_ = nullptr;
+}
+
+void TeemoUser::MissionRun(void)
+{
+	NyaGraphic::Draw(gpx_, eOBJECT::USER1);
+}</code></pre>
+
+Userクラスを定義したらAddUser関数を使ってMissionクラスに追加する。
+
+<pre><code>#include "TeemoMission.h"
+#include "TeemoUser.h"
+
+using namespace H2NLIB;
+
+void TeemoMission::Create(void)
+{
+	AddUser(new TeemoUser);
+}
+
+void TeemoMission::Delete(void)
+{
+	ClearUser();
+}</code></pre>
+
+コンパイルして実行する。ユーザーが操作するキャラの画像が表示される。
