@@ -1,4 +1,4 @@
-Missionクラスの作成 基底クラスのH2NLIB::NyaMissionを継承してヘッダファイルを作成する。
+基底クラスのH2NLIB::NyaMissionを継承してヘッダファイルを作成する。
 
 <pre><code>#pragma once
 
