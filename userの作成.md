@@ -1,0 +1,1 @@
+基底クラスのH2NLIB::NyaUserを継承してヘッダファイルを作成する。画像の表示をするためにH2NLIB::GraphicPropertyX4型の変数をメンバに加える。GraphicPropertyXはグラフィックの描画や画像のロードなどに利用することが出来る(詳細はNyaGraphicの項目を参照)。
