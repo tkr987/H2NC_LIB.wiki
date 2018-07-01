@@ -48,7 +48,7 @@ void TeemoUser::MissionRun(void)
 	NyaGraphic::Draw(gpx_, eOBJECT::USER1);
 }</code></pre>
 
-Userクラスを定義したらAddUser関数を使ってMissionクラスに追加する。
+Userクラスを定義したらAddUser関数を使ってMissionクラスに追加する。追加するMissionが1つだったり、次のMissionにデータを引き継がないときはClear関数を使って追加したオブジェクトを削除する。
 
 <pre><code>#include "TeemoMission.h"
 #include "TeemoUser.h"
