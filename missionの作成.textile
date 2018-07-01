@@ -1,0 +1,58 @@
+*ミッションを追加する*
+
+Missionクラスの作成 基底クラスのH2NLIB::NyaMissionを継承してヘッダファイルを作成する。
+
+<pre><code>#pragma once
+
+#include "h2nlib.h"
+
+class TeemoMission1 : public H2NLIB::NyaMission 
+{
+public:
+	void Create(void);
+	void Delete(void);
+};</code></pre>
+
+NyaMissionクラスは2つのメンバ関数を持つ。
+* virtual void Create(void) = 0;
+* virtual void Delete(void) = 0; 
+
+Create関数にはオブジェクトBack, Target, User, を登録する処理を記述する。Delete 関数では登録したオブジェクトBack, Target, User, を削除する処理を記述する。まず、 何もしないMissionを作成するプログラムをソースファイルに記述する。
+
+<pre><code>#include "TeemoMission1.h"
+
+void TeemoMission1::Create(void) 
+{
+
+}
+
+void TeemoMission1::Delete(void)
+{
+
+}</code></pre>
+
+main関数でゲームシステム制御クラスH2NLIB::NyaWinodowのインスタンスを作成し、Child関数を使って子オブジェクトとしてTeemoMissionクラスを登録する。NyaWindowクラスのコンストラクタでゲームタイトルを指定する。Run関数で全処理をおこなう。親オブジェクトがdeleteされると子オブジェクトも自動的にdeleteされるので、ライブラリ使用者はNyaMissionのdelete文を書かなくて良い。
+
+<pre><code>#include "h2nlib.h"
+#include "TeemoMission1.h"
+
+using namespace H2NLIB;
+
+int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
+{
+	NyaWindow* nya_window = new NyaWindow("teemo on duty");
+
+	// mission 追加
+	NyaMission* teemo_mission1 = new TeemoMission1;
+	nya_window->Child(teemo_mission1);
+	// 実行
+	nya_window->Run();
+
+	delete nya_window;
+	return 0;
+}</code></pre>
+
+
+コンパイルして実行するとメニュー画面が表示される。
+
+missionを選択して[enter]を押すと何もしないミッションが始まる。
