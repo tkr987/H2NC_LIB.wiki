@@ -66,4 +66,4 @@ void TeemoMission::Delete(void)
 }</code></pre>
 
 コンパイルして実行する。ユーザーが操作するキャラの画像が表示される。
-![CodeNyaGraphic1](https://github.com/tkr987/H2NC_LIB/blob/master/wiki_image/user_run.png)
+!https://github.com/tkr987/H2NC_LIB/blob/master/wiki_image/user_run.png(user_run)!
