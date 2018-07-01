@@ -22,6 +22,7 @@ GraphicPropertyX4クラスは様々なメンバを持っているが、最低3�
 * draw_grid_cx;　描画中心X座標
 * draw_grid_cy;　描画中心Y座標
 * file_;　ロードした画像ファイルを格納する変数
+
 file_変数に画像をロードするにはNyaGraphic::LoadGraphicFile()を利用する。
 
 <pre><code>#include "TeemoUser.h"
