@@ -31,7 +31,6 @@ void TeemoMission1::Delete(void)
 
 main関数でゲームシステム制御クラスH2NLIB::NyaWinodowのインスタンスを作成し、Child関数を使って子オブジェクトとしてTeemoMissionクラスを登録する。NyaWindowクラスのコンストラクタでゲームタイトルを指定する。Run関数で全処理をおこなう。親オブジェクトがdeleteされると子オブジェクトも自動的にdeleteされるので、ライブラリ使用者はNyaMissionのdelete文を書かなくて良い。
 
-*main関数の例*
 <pre><code>#include "h2nlib.h"
 #include "TeemoMission1.h"
 
