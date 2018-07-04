@@ -10,13 +10,15 @@ public:
 	H2NLIB::GraphicPropertyX4* gpx_;
 	TeemoUser();
 	~TeemoUser();
-	void MissionRun(void);
+	void Run(void);
 };</code></pre>
 
 NyaMissionクラスは1つのメンバ関数を持つ。
 * virtual void MissionRun(void) = 0;
 
-MissionRun関数にはミッション中にユーザーが操作するキャラの処理を記述する(正確にはイベントeEVENT::MISSION_RUNにてユーザーが操作するキャラの処理を記述することになる。eEVENTの詳細はNyaEnumの項目を参照)。
+NyaMissionクラスは1つのメンバ関数を持つ。
+virtual void Run(void) = 0;
+Run関数にはミッション中にユーザーが操作するキャラの処理を記述する(正確にはイベントeEVENT::MISSION_RUNまたはeEVENT::MISSION_REPLAY_RUNにてユーザーが操作するキャラの処理を記述することになる。eEVENTの詳細はNyaEnumの項目を参照)。
 
 GraphicPropertyX4クラスは様々なメンバを持っているが、最低3つの変数の値を設定すれば画像の描画をすることが出来るようになる。
 * draw_grid_cx;　描画中心X座標
@@ -43,7 +45,7 @@ TeemoUser::~TeemoUser()
 	gpx_ = nullptr;
 }
 
-void TeemoUser::MissionRun(void)
+void TeemoUser::Run(void)
 {
 	NyaGraphic::Draw(gpx_, eOBJECT::USER1);
 }</code></pre>
