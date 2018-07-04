@@ -14,6 +14,7 @@ public:
 
 NyaMissionクラスは1つのメンバ関数を持つ。
 * virtual void Run(void) = 0;
+
 Run関数にはミッション中にユーザーが操作するキャラの処理を記述する(正確にはイベントeEVENT::MISSION_RUNまたはeEVENT::MISSION_REPLAY_RUNにてユーザーが操作するキャラの処理を記述することになる。eEVENTの詳細はNyaEnumの項目を参照)。
 
 GraphicPropertyX4クラスは様々なメンバを持っているが、最低3つの変数の値を設定すれば画像の描画をすることが出来るようになる。
