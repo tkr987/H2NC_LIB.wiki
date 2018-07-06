@@ -116,7 +116,6 @@ AddTargetの引数:
 <pre><code>#include "TeemoMission.h"
 #include "TeemoTarget.h"
 #include "TeemoUser.h"
-
 using namespace H2NLIB;
 
 void TeemoMission::Create(void)
