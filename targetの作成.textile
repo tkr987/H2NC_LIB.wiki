@@ -99,8 +99,7 @@ TeemoTarget::TeemoTarget()
 void TeemoTarget::Act(void)
 {	
 	if (count_frame_ % FPS_MAX == 0)
-		NyaDevice::Attack14(main_.device_.dpx_, main_.device_.gpx_,
-		eOBJECT::TARGET_ATTACK1);
+		NyaDevice::Attack14(main_.device_.dpx_, main_.device_.gpx_,eOBJECT::TARGET_ATTACK1);
 
 	count_frame_++;
 }
