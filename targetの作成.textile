@@ -49,7 +49,7 @@ private:
 攻撃処理の画像を描画するために設定する変数:
 * GraphicPropetyX4::file_;　ロードした画像ファイルを格納する変数
 
-DevicePropertyX1とGraphicPropertyX4のメンバを設定後、NyaDevice::Attack14()
+DevicePropertyX1とGraphicPropertyX4のメンバ変数を設定した後、NyaDevice::Attack14()
 の第一引数と第二引数に渡す。第三引数にはeOBJECTの値を渡して攻撃処理のオブジェクトタイプを指定する。Act関数は毎フレーム呼び出されるので、count_frame_を60で剰余を取れば60フレーム毎に攻撃処理をすることができる。
 
 <pre><code>#include "H2NLIB.h"
