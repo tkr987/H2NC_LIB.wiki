@@ -1,1 +1,0 @@
-基底クラスのH2NLIB::NyaTargetを継承してヘッダファイルを作成する。攻撃処理を実装するためにH2NLIB::DevicePropertyX1型の変数をメンバに加える。
