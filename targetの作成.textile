@@ -37,14 +37,75 @@ private:
 	unsigned int count_frame_;
 	TeemoTargetMain main_;
 };</code></pre>
-攻撃処理をするにはNyaDevice::Attack14()を利用する。NyaDevice::Attack14()はDevicePropertyX1とGraphicPropertyX4を引数に渡す必要がある。DevicePropertyX1クラスは様々なメンバを持っているが、例えば座標(400, 200)から90度の角度で速度3の攻撃処理をするには4つの変数の値を設定すれば良い。
-* create_x_;　攻撃処理生成X座標
-* create_y_;　攻撃処理生成Y座標
-* move_angle_deg_;　角度
-* move_speed_;　速度
+攻撃処理をするにはNyaDevice::Attack14()を利用する。NyaDevice::Attack14()はDevicePropertyX1とGraphicPropertyX4を引数に渡す必要がある。DevicePropertyX1クラスは様々なメンバを持っているが、例えば座標(400, 200)から90度の角度で速度3の攻撃処理をするには4つの変数の値を設定すれば良い。また、攻撃処理を描画する最低限の設定項目はGraphicPropertyX4のメンバのうちfile_1つだけで良い。
 
-攻撃処理の画像を描画するためにGraphicPropertyX4には1つの変数の値を設定する。
-* file_;　ロードした画像ファイルを格納する変数
+座標(400, 200)から90度の角度で速度3の攻撃処理をするために設定する変数:
+* DevicePropertyX1::create_x_;　攻撃処理生成X座標
+* DevicePropertyX1::create_y_;　攻撃処理生成Y座標
+* DevicePropertyX1::move_angle_deg_;　角度
+* DevicePropertyX1::move_speed_;　速度
 
-DevicePropertyX1とGraphicPropertyX4のメンバ変数を設定した後にNyaDevice::Attack14()
+攻撃処理の画像を描画するために設定する変数:
+* GraphicPropetyX4::file_;　ロードした画像ファイルを格納する変数
+
+DevicePropertyX1とGraphicPropertyX4のメンバを設定後、NyaDevice::Attack14()
 の第一引数と第二引数に渡す。第三引数にはeOBJECTの値を渡して攻撃処理のオブジェクトタイプを指定する。Act関数は毎フレーム呼び出されるので、count_frame_を60で剰余を取れば60フレーム毎に攻撃処理をすることができる。
+
+<pre><code>#include "H2NLIB.h"
+#include "TeemoTarget.h"
+using namespace std;
+using namespace H2NLIB;
+
+TeemoDevice::TeemoDevice()
+{
+	dpx_ = new DevicePropertyX1;
+	dpx_->create_x_ = 400;
+	dpx_->create_y_ = 200;
+	dpx_->move_angle_deg_ = 90;
+	dpx_->move_speed_ = 3;
+	gpx_ = new GraphicPropertyX4;
+	NyaGraphic::LoadGraphicFile("img/target/attack_red1.png", &gpx_->file_);
+}
+
+TeemoDevice::~TeemoDevice()
+{
+	delete dpx_;
+	dpx_ = nullptr;
+	delete gpx_;
+	gpx_ = nullptr;
+}
+
+TeemoTargetMain::TeemoTargetMain()
+{
+	gpx_ = new GraphicPropertyX4;
+	gpx_->draw_grid_cx_ = 400;
+	gpx_->draw_grid_cy_ = 200;
+	NyaGraphic::LoadGraphicFile("img/teemo_target.png", &gpx_->file_);
+}
+
+TeemoTargetMain::~TeemoTargetMain()
+{
+	delete gpx_;
+	gpx_ = nullptr;
+}
+
+TeemoTarget::TeemoTarget()
+{
+	count_frame_ = 0;
+}
+
+void TeemoTarget::Act(void)
+{	
+	if (count_frame_ % FPS_MAX == 0)
+		NyaDevice::Attack14(main_.device_.dpx_, main_.device_.gpx_,
+		eOBJECT::TARGET_ATTACK1);
+
+	count_frame_++;
+}
+
+void TeemoTarget::Draw(void)
+{
+	NyaGraphic::Draw(main_.gpx_, eOBJECT::TARGET1);
+}</code></pre>
+
+コンパイルして実行する。
