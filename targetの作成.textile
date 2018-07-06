@@ -38,6 +38,7 @@ private:
 	unsigned int count_frame_;
 	TeemoTargetMain main_;
 };</code></pre>
+
 攻撃処理をするにはNyaDevice::Attack14()を利用する。NyaDevice::Attack14()はDevicePropertyX1とGraphicPropertyX4を引数に渡す必要がある。DevicePropertyX1クラスは様々なメンバを持っているが、例えば座標(400, 200)から90度の角度で速度3の攻撃処理をするには4つの変数の値を設定すれば良い。また、攻撃処理を描画する最低限の設定項目はGraphicPropertyX4のメンバのうちfile_1つだけで良い。
 <br>
 座標(400, 200)から90度の角度で速度3の攻撃処理をするために設定する変数:
@@ -108,7 +109,9 @@ void TeemoTarget::Draw(void)
 {
 	NyaGraphic::Draw(main_.gpx_, eOBJECT::TARGET1);
 }</code></pre>
-TeemoMission::Create()からMissionにtargetを追加する。targetの追加にはAddTarget()を使用する。
+
+AddTarget()を使用してMissionにtargetを追加する。
+<br>
 AddTargetの引数:
 # targetの処理開始時間(単位は秒)
 # targetの処理終了時間(単位は秒)
@@ -130,4 +133,5 @@ void TeemoMission::Delete(void)
 	ClearTarget();
 	ClearUser();
 }</code></pre>
+
 コンパイルして実行する。
