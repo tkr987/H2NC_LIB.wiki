@@ -108,5 +108,26 @@ void TeemoTarget::Draw(void)
 {
 	NyaGraphic::Draw(main_.gpx_, eOBJECT::TARGET1);
 }</code></pre>
+TeemoMission::Create()からMissionにtargetを追加する。targetの追加にはAddTarget()を使用する。
+AddTargetの引数:
+# targetの処理開始時間(単位は秒)
+# targetの処理終了時間(単位は秒)
+# 追加するtarget
+<pre><code>#include "TeemoMission.h"
+#include "TeemoTarget.h"
+#include "TeemoUser.h"
 
+using namespace H2NLIB;
+
+void TeemoMission::Create(void)
+{
+	AddTarget(1, 100, new TeemoTarget);
+	AddUser(new TeemoUser);
+}
+
+void TeemoMission::Delete(void)
+{
+	ClearTarget();
+	ClearUser();
+}</code></pre>
 コンパイルして実行する。
