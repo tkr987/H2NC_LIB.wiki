@@ -38,7 +38,7 @@ private:
 	TeemoTargetMain main_;
 };</code></pre>
 攻撃処理をするにはNyaDevice::Attack14()を利用する。NyaDevice::Attack14()はDevicePropertyX1とGraphicPropertyX4を引数に渡す必要がある。DevicePropertyX1クラスは様々なメンバを持っているが、例えば座標(400, 200)から90度の角度で速度3の攻撃処理をするには4つの変数の値を設定すれば良い。また、攻撃処理を描画する最低限の設定項目はGraphicPropertyX4のメンバのうちfile_1つだけで良い。
-　
+
 *座標(400, 200)から90度の角度で速度3の攻撃処理をするために設定する変数:*
 * DevicePropertyX1::create_x_;　攻撃処理生成X座標
 * DevicePropertyX1::create_y_;　攻撃処理生成Y座標
