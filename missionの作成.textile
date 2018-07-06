@@ -52,5 +52,5 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 コンパイルして実行するとメニュー画面が表示される。
 
-missionを選択して[enter]を押すと何もしないミッションが始まる。
+missionを選択して[enter]を押すと何もしないMissionが始まる。
 !https://github.com/tkr987/H2NC_LIB/blob/master/wiki_image/nya_hello.png(nya_hello)!
