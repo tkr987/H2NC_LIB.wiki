@@ -112,7 +112,7 @@ void TeemoTarget::Draw(void)
 
 AddTarget()を使用してMissionにtargetを追加する。
 <br>
-AddTargetの引数:
+AddTarget()の引数:
 # targetの処理開始時間(単位は秒)
 # targetの処理終了時間(単位は秒)
 # 追加するtarget
