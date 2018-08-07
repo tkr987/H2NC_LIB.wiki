@@ -1,10 +1,9 @@
-基底クラスのH2NLIB::NyaMissionを継承してヘッダファイルを作成する。
+基底クラスのH2NLIB::NyaMissionを継承してmissionクラスのヘッダファイルを作成する。HNLIB.hをインクルードするとライブラリの全関数を使えるようになる。
 
 <pre><code>#pragma once
+#include "HNLIB.h"
 
-#include "h2nlib.h"
-
-class TeemoMission : public H2NLIB::NyaMission 
+class TeemoMission : public HNLIB::NyaMission
 {
 public:
 	void Create(void);
@@ -31,19 +30,15 @@ void TeemoMission::Delete(void)
 
 main関数でゲームシステム制御クラスH2NLIB::NyaWinodowのインスタンスを作成し、Child関数を使って子オブジェクトとしてTeemoMissionクラスを登録する。NyaWindowクラスのコンストラクタでゲームタイトルを指定する。Run関数で全処理をおこなう。親オブジェクトがdeleteされると子オブジェクトも自動的にdeleteされるので、ライブラリ使用者はNyaMissionのdelete文を書かなくて良い。
 
-<pre><code>#include "h2nlib.h"
+<pre><code>#include "HNLIB.h"
 #include "TeemoMission.h"
-
 using namespace H2NLIB;
 
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {
 	NyaWindow* nya_window = new NyaWindow("teemo on duty");
-
-	// mission 追加
 	NyaMission* teemo_mission = new TeemoMission;
 	nya_window->Child(teemo_mission);
-	// 実行
 	nya_window->Run();
 
 	delete nya_window;
@@ -51,6 +46,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 }</code></pre>
 
 コンパイルして実行するとメニュー画面が表示される。
+!https://github.com/tkr987/H2NC_LIB/blob/master/wiki_image/nya_title.png(nya_title)!
 
 missionを選択して[enter]を押すと何もしないMissionが始まる。
 !https://github.com/tkr987/H2NC_LIB/blob/master/wiki_image/nya_hello.png(nya_hello)!
