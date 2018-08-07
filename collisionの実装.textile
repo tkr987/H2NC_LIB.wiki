@@ -71,3 +71,70 @@ void TeemoUser::Draw(void)
 	NyaGraphic::Draw(&gpx_, eOBJECT::USER1);
 }
 </code></pre>
+
+次にtargetのdeviceに衝突判定を実装する。userクラス同様にPositionHandleのポインタをメンバに加える。
+
+<pre><code>#pragma once
+#include "HNLIB.h"
+
+class TeemoDevice
+{
+public:
+	HNLIB::DevicePropertyX1 dpx_;
+	HNLIB::GraphicPropertyX4 gpx_;
+	TeemoDevice();
+};
+
+class TeemoTarget : public HNLIB::NyaTarget 
+{
+public:
+	void Act(void);
+	void Draw(void);
+	TeemoTarget();
+private:
+	unsigned int count_frame_;
+	TeemoDevice device_;
+	HNLIB::GraphicPropertyX4 gpx_;
+};</code></pre>
+
+deviceに衝突判定を実装するにはDevicePropertyX1のメンバcollision_rangeの値を指定するだけで良い。今回は半径10の範囲に設定する。
+
+<pre><code>#include "HNLIB.h"
+#include "TeemoTarget.h"
+using namespace std;
+using namespace HNLIB;
+
+TeemoDevice::TeemoDevice()
+{
+	// デバイスに衝突範囲を設定
+	dpx_.collision_range_ = 10;
+	// デバイスの設定
+	dpx_.move_angle_deg_ = 90;
+	dpx_.move_speed_ = 3;
+	dpx_.create_x_ = 400;
+	dpx_.create_y_ = 200;
+	NyaGraphic::Load("img/attack_red1.png", &gpx_.file_);
+}
+
+TeemoTarget::TeemoTarget()
+{
+	count_frame_ = 0;
+	gpx_.draw_grid_cx_ = 400;
+	gpx_.draw_grid_cy_ = 200;
+	NyaGraphic::Load("img/teemo_target.png", &gpx_.file_);
+}
+
+void TeemoTarget::Act(void)
+{	
+	if (count_frame_ % FPS_MAX == 0)
+		NyaDevice::Attack14(&device_.dpx_, &device_.gpx_, eOBJECT::TARGET_ATTACK1);
+
+	count_frame_++;
+}
+
+void TeemoTarget::Draw(void)
+{
+	NyaGraphic::Draw(&gpx_, eOBJECT::TARGET1);
+}</code></pre>
+
+コンパイルして実行する。
