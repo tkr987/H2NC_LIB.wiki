@@ -1,0 +1,17 @@
+衝突判定を実装するにはHNLIB::PositionHandleを使用する。まずはuserクラスに衝突判定を実装する。HNLIB::PositionHandleのポインタをメンバに加える。
+
+Handle系クラスの説明:
+Hanlde系クラスは1フレーム内なら何時でも書き換えることができ、書き換えた内容を反映させることが出来る。Handleの取得は、新規ハンドルならCreateHandle()、既存ハンドルならGetHandle()を使用する。
+
+<pre><code>#pragma once
+#include "HNLIB.h"
+
+class TeemoUser : public HNLIB::NyaUser
+{
+public:
+	HNLIB::GraphicPropertyX4 gpx_;
+	HNLIB::PositionHandle* phandle_;
+	TeemoUser();
+	void Act(void);
+	void Draw(void);
+};</code></pre>
