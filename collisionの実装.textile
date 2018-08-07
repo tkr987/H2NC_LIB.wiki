@@ -17,9 +17,9 @@ public:
 };</code></pre>
 
 ソースファイルでPositionHandleの設定をする。前述のとおり新規にHandleを取得するためCreateHandle()を呼び出す。新規ハンドル取得後、衝突判定に必要なメンバを設定する。最低限必要なメンバは3つある。
-PositionHandle::collision_range;　衝突範囲(半径)
-PositionHandle::grid_x;　衝突判定する中心x座標
-PositionHandle::grid_y;　衝突判定する中心y座標
+* PositionHandle::collision_range;　衝突範囲(半径)
+* PositionHandle::grid_x;　衝突判定する中心x座標
+* PositionHandle::grid_y;　衝突判定する中心y座標
 
 また、衝突したとき”Hit!”文字を描画するようにした。文字列を描画するにはNyaString::Settingfont()でフォントを設定した後にNyaString::Write()を呼び出す。
 
