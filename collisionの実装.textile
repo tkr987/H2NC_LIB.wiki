@@ -138,3 +138,4 @@ void TeemoTarget::Draw(void)
 }</code></pre>
 
 コンパイルして実行する。
+!https://github.com/tkr987/H2NC_LIB/blob/master/wiki_image/collision.png(collision)!
