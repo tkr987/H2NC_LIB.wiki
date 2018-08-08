@@ -102,6 +102,7 @@ deviceに衝突判定させるために設定するDevicePropertyX1のメンバ�
 衝突判定に関係するDevicePropertyX1のメンバ:
 * DevicePropertyX1::collision_power_;　衝撃力(設定しなければ1)
 * DevicePropertyX1::collision_range_;　衝突範囲(設定しなければ1)
+
 2つのメンバを設定したDevicePropertyX1をNyaDevice::Attack14関数に渡す。今回は衝突範囲を半径10に設定する(衝撃力はデフォルトの1とする)。
 
 <pre><code>#include "HNLIB.h"
