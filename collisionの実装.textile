@@ -72,7 +72,7 @@ void TeemoUser::Draw(void)
 }
 </code></pre>
 
-次にtargetのdeviceに衝突判定用の設定をおこなう。
+次にtargetのdeviceに衝突判定用の設定をおこなう。NyaDeviceクラスは内部で自動的に衝突判定を処理してくれるため、deviceに衝突判定させるだけならPositionHandleクラスの知識は必要ない。
 
 <pre><code>#pragma once
 #include "HNLIB.h"
@@ -97,7 +97,11 @@ private:
 	HNLIB::GraphicPropertyX4 gpx_;
 };</code></pre>
 
-NyaDeviceのAttack系関数を使用すれば衝突判定付きの弾オブジェクトが射出されるので、DevicePropertyX1のメンバcollision_rangeの値を指定するだけで良い。今回は衝突範囲を半径10に設定する。
+deviceに衝突判定させるために設定するDevicePropertyX1のメンバは2つある。
+衝突判定に関係するDevicePropertyX1のメンバ:
+* DevicePropertyX1::collision_power_;　衝撃力(設定しなければ1)
+* DevicePropertyX1::collision_range_;　衝突範囲(設定しなければ1)
+2つのメンバを設定したDevicePropertyX1をNyaDevice::Attack14関数に渡す。今回は衝突範囲を半径10に設定する(衝撃力はデフォルトの1とする)。
 
 <pre><code>#include "HNLIB.h"
 #include "TeemoTarget.h"
