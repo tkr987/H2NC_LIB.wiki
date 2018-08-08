@@ -98,6 +98,7 @@ private:
 };</code></pre>
 
 deviceに衝突判定させるために設定するDevicePropertyX1のメンバは2つある。
+
 衝突判定に関係するDevicePropertyX1のメンバ:
 * DevicePropertyX1::collision_power_;　衝撃力(設定しなければ1)
 * DevicePropertyX1::collision_range_;　衝突範囲(設定しなければ1)
