@@ -20,10 +20,10 @@ private:
 
 NyaGrahic::Load()のプロトタイプ:
 void NyaGrahic::Load(int div_x, int div_y, string file_pass, GraphicFile* file);
-# div_x;　x方向分割数
-# div_y;　y方向分割数
-# file_pass;　ファイルパス
-# file;　ロードした画像データを格納するポインタ
+* div_x;　x方向分割数
+* div_y;　y方向分割数
+* file_pass;　ファイルパス
+* file;　ロードした画像データを格納するポインタ
 
 次に、エフェクトの設定をおこなう。EffectPropertyX1は3つのメンバを持つ。エフェクトを描画するためには3つのメンバ全て設定しておく必要がある。
 
@@ -36,8 +36,8 @@ EffectPropertyX1のメンバを設定したらNyaEffect::Draw()を使って描�
 
 NyaEffect::Draw()のプロトタイプ:
 void NyaEffect::Draw(EffectPropertyX1* epx, GraphicPropertyX4* effect_gpx);
-# epx;　エフェクトのプロパティ
-# effect_gpx;　エフェクト用グラフィック・プロパティ
+* epx;　エフェクトのプロパティ
+* effect_gpx;　エフェクト用グラフィック・プロパティ
 
 また、衝突したときにPositionHandleのヘルスを減らす処理も実装した。衝突判定が正常なら衝突したときに受けたダメージはPositionHandle::collision_hit_damage_に格納される。なお、collision_hit_damage_の値は1フレーム毎にクリアされるので注意。
 
