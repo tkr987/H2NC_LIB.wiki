@@ -1,4 +1,4 @@
-基底クラスのH2NLIB::NyaMissionを継承してmissionクラスのヘッダファイルを作成する。HNLIB.hをインクルードするとライブラリの全関数を使えるようになる。
+基底クラスのH2NLIB::NyaMissionを継承してmissionクラスのヘッダファイルを作成する。HNLIB.hをインクルードするとH2Nライブラリの機能を使えるようになる。
 
 <pre><code>#pragma once
 #include "HNLIB.h"
