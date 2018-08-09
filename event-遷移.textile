@@ -46,5 +46,5 @@ void TeemoTarget::Draw(void)
 	if (phandle_->health_ <= 0)
 		NyaInterface::GetHandleComplete()->valid_ = true;
 }</code></pre>
-
+コンパイルして実行する。
 !https://github.com/tkr987/H2NC_LIB/blob/master/wiki_image/mission_complete.png(mission_complete)!
