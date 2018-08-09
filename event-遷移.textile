@@ -1,0 +1,50 @@
+eventの種類はenum class eEVENTで確認できる。
+H2Nライブラリのイベント遷移の一部:
+!https://github.com/tkr987/H2NC_LIB/blob/master/wiki_image/mission_uml.png(mission_uml)!
+MISSION_RUNからMISSION_COMPLETEに遷移させるにはInterfaceHandleClearを使う。インターフェースのhandleはNyaInterface::GetHandleComplete()を使って取得する。
+
+InterfaceHandleCompleteのメンバ変数:
+valid_;　コンプリート画面表示の有効化
+
+valid_をtrueにするとMISSION_COMPLETEに遷移し、コンプリート画面を表示する。また、コンプリート画面で[enter]を押すと自動的に次のイベントに遷移する。
+
+<pre><code>#include "HNLIB.h"
+#include "TeemoTarget.h"
+using namespace std;
+using namespace HNLIB;
+
+
+TeemoTarget::TeemoTarget()
+{
+	// GraphicPropertyX 設定
+	gpx_.draw_grid_cx_ = 400;
+	gpx_.draw_grid_cy_ = 200;
+	NyaGraphic::Load("img/teemo_target.png", &gpx_.file_);
+
+	// PositionHandle 設定
+	phandle_ = NyaPosition::CreateHandle();
+	phandle_->collision_range_ = 20;
+	phandle_->health_ = 5;
+	phandle_->grid_x_ = 400;
+	phandle_->grid_y_ = 200;
+}
+
+void TeemoTarget::Act(void)
+{	
+	// 衝突判定
+	NyaPosition::Collide(phandle_, eOBJECT::TARGET1);
+	phandle_->health_ -= phandle_->collision_hit_damage_;
+}
+
+void TeemoTarget::Draw(void)
+{
+	// targetを描画する
+	if (0 < phandle_->health_)
+		NyaGraphic::Draw(&gpx_, eOBJECT::TARGET1);
+
+	// ヘルスが0以下になったらコンプリート画面を表示する
+	if (phandle_->health_ <= 0)
+		NyaInterface::GetHandleComplete()->valid_ = true;
+}</code></pre>
+
+!https://github.com/tkr987/H2NC_LIB/blob/master/wiki_image/mission_complete.png(mission_complete)!
