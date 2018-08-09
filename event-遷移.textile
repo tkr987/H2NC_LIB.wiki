@@ -6,7 +6,7 @@ H2Nライブラリのイベント遷移の一部:
 MISSION_RUNからMISSION_COMPLETEに遷移させるにはInterfaceHandleClearを使う。インターフェースのhandleはNyaInterface::GetHandleComplete()を使って取得する。
 
 InterfaceHandleCompleteのメンバ変数:
-valid_;　コンプリート画面表示の有効化
+* valid_;　コンプリート画面表示の有効化
 
 valid_をtrueにするとMISSION_COMPLETEに遷移し、コンプリート画面を表示する。また、コンプリート画面で[enter]を押すと自動的に次のイベントに遷移する。
 
