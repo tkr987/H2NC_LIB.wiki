@@ -1,4 +1,5 @@
 eventの種類はenum class eEVENTで確認できる。
+
 H2Nライブラリのイベント遷移の一部:
 !https://github.com/tkr987/H2NC_LIB/blob/master/wiki_image/mission_uml.png(mission_uml)!
 MISSION_RUNからMISSION_COMPLETEに遷移させるにはInterfaceHandleClearを使う。インターフェースのhandleはNyaInterface::GetHandleComplete()を使って取得する。
