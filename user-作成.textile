@@ -1,4 +1,4 @@
-基底クラスのH2NLIB::NyaUserを継承してヘッダファイルを作成する。画像の表示をするためにH2NLIB::GraphicPropertyX4型の変数をメンバに加える。GraphicPropertyXはグラフィックの描画や画像のロードなどに利用することが出来る(詳細はNyaGraphicの項目を参照)。
+基底クラスのH2NLIB::NyaUserを継承してuserクラスのヘッダファイルを作成する。画像の表示をするためにH2NLIB::GraphicPropertyX4型の変数をメンバに加える。GraphicPropertyXはグラフィックの描画や画像のロードなどに利用することが出来る(詳細はNyaGraphicの項目を参照)。
 
 <pre><code>#pragma once
 #include "h2nlib.h"
@@ -12,17 +12,25 @@ public:
 	void Run(void);
 };</code></pre>
 
-NyaMissionクラスは1つのメンバ関数を持つ。
-* virtual void Run(void) = 0;
-
-Run関数にはミッション中にユーザーが操作するキャラの処理を記述する(正確にはイベントeEVENT::MISSION_RUNまたはeEVENT::MISSION_REPLAY_RUNにてユーザーが操作するキャラの処理を記述することになる。eEVENTの詳細はNyaEnumの項目を参照)。
+NyaUserクラスは2つのメンバ関数を持つ。
+* virtual void Act(void) = 0;
+* virtual void Draw(void) = 0;
+Act関数にはミッション中にユーザーが操作するキャラの行動処理を記述する(正確にはイベントeEVENT::MISSION_RUNまたはeEVENT::MISSION_REPLAY_RUNにてユーザーが操作するキャラの処理を記述することになる。eEVENTの詳細はNyaEnumの項目を参照)。Draw関数にはミッション中にユーザーが操作するキャラの描画処理を記述する。Act関数とDraw関数が別になっている理由は、eEVENT::MISSION_CLEARのようなイベントでは描画処理だけするほうが自然なためである(eEVENT::MISSION_CLEAR
+のときにキャラを操作できてしまうとライブラリ仕様上リプレイがずれてしまう)。
 
 GraphicPropertyX4クラスは様々なメンバを持っているが、最低3つの変数の値を設定すれば画像の描画をすることが出来るようになる。
+
+最低限設定しなければならないGraphicPropertyX4のメンバ:
 * draw_grid_cx;　描画中心X座標
 * draw_grid_cy;　描画中心Y座標
 * file_;　ロードした画像ファイルを格納する変数
 
 file_変数に画像をロードするにはNyaGraphic::LoadGraphicFile()を利用する。
+
+NyaGraphic::LoadGraphicFile()のプロトタイプ:
+void NyaGraphic::LoadGraphicFile(std::string pass, HNLIB::GraphicFile* file);
+* pass;　ファイルパス
+* file;　ロードした画像データを格納する構造体
 
 <pre><code>#include "TeemoUser.h"
 using namespace H2NLIB;
@@ -46,7 +54,15 @@ void TeemoUser::Run(void)
 	NyaGraphic::Draw(gpx_, eOBJECT::USER1);
 }</code></pre>
 
-Userクラスを定義したらAddUser関数を使ってMissionクラスに追加する。追加するMissionが1つだったり、次のMissionにデータを引き継がないときはClear関数を使って追加したオブジェクトを削除する。
+Userクラスを定義したらNyaMission::AddUser()を使ってMissionクラスに登録する。
+
+NyaMission::AddUser()のプロトタイプ:
+void NyaMission::AddUser(HNLIB::NyaUser* user);
+* user;　登録するuser
+作成するmissionが1つだけだったり、次のmissionにデータを引き継がないときはClear系関数を使って追加したオブジェクトを削除する。
+
+NyaMission::ClearUser()のプロトタイプ:
+void NyaMission::ClearUser(void);
 
 <pre><code>#include "TeemoMission.h"
 #include "TeemoUser.h"
