@@ -27,7 +27,7 @@
 *ライブラリのダウンロード*
 (準備中)
 
-*ライブラリの使い方*
+*ライブラリの使用方法*
 # "mission 作成":https://github.com/tkr987/H2NC_LIB/wiki/mission-%E4%BD%9C%E6%88%90
 # "user 作成":https://github.com/tkr987/H2NC_LIB/wiki/user-%E4%BD%9C%E6%88%90
 # "target 作成":https://github.com/tkr987/H2NC_LIB/wiki/target-%E4%BD%9C%E6%88%90
