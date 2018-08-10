@@ -1,4 +1,4 @@
-基底クラスのH2NLIB::NyaUserを継承してuserクラスのヘッダファイルを作成する。画像の表示をするためにH2NLIB::GraphicPropertyX4型の変数をメンバに加える。GraphicPropertyXはグラフィックの描画や画像のロードなどに利用することが出来る(詳細はNyaGraphicの項目を参照)。
+基底クラスのH2NLIB::NyaUserを継承してuserクラスのヘッダファイルを作成する。画像の表示をするためにH2NLIB::GraphicPropertyX4型の変数をメンバに加える。
 
 Property系クラスの説明:
 Property系クラスは描画関数NyaGraphic::Draw()やサウンド関数NyaSound::Play()のパラメータとしての役割を持つ。ただし、Property系クラスのメンバ変数を設定するだけでは反映されない。Property系クラスはメンバ変数を設定した後、NyaGraphicクラスのメンバ関数やNyaSoundクラスのメンバ関数の引数として渡したとき初めて反映される。
