@@ -39,8 +39,22 @@ private:
 	TeemoTargetMain main_;
 };</code></pre>
 
-ソースファイルにtargetの処理を記述する。攻撃処理をするにはNyaDevice::Attack14()を利用する。NyaDevice::Attack14()はDevicePropertyX1とGraphicPropertyX4を引数に渡す必要がある。DevicePropertyX1クラスは様々なメンバを持っているが(詳細はNyaDeviceの項目を参照)、例えば座標(400, 200)から90度の角度で速度3の攻撃処理をするには4つの変数の値を設定すれば良い。また、攻撃処理を描画する最低限の設定項目はGraphicPropertyX4のメンバのうちfile_1つだけで良い。
-<br>
+NyaTargetクラスは2つのメンバ関数を持つ。
+virtual void Act(void) = 0;
+virtual void Draw(void) = 0;
+Act関数とDraw関数の仕様はNyaUserと同じである。
+
+攻撃処理をするにはNyaDevice::Attack14()を利用する。
+
+NyaDevice::Attack14()のプロトタイプ:
+void NyaDevice::Attack14(const DevicePropertyX1* const dpx, GraphicPropertyX4* const device_gpx, eOBJECT device_type, unsigned int collision_accuracy = 1)
+* dpx;　デバイスのプロパティ
+* device_gpx;　デバイスのグラフィックプロパティ
+* device_type　デバイスのオブジェクトタイプ
+* collision_accuracy　衝突判定精度(デフォルトで1倍)
+
+NyaDevice::Attack14()にはDevicePropertyX1とGraphicPropertyX4を引数に渡す必要がある。DevicePropertyX1クラスは様々なメンバを持っているが(詳細はNyaDeviceの項目を参照)、例えば座標(400, 200)から90度の角度で速度3の攻撃処理をするには4つの変数の値を設定すれば良い。また、攻撃処理を描画する最低限の設定項目はGraphicPropertyX4のメンバのうちfile_1つだけで良い。
+
 座標(400, 200)から90度の角度で速度3の攻撃処理をするために設定する変数:
 * DevicePropertyX1::create_x_;　攻撃処理生成X座標
 * DevicePropertyX1::create_y_;　攻撃処理生成Y座標
@@ -50,8 +64,7 @@ private:
 攻撃処理の画像を描画するために設定する変数:
 * GraphicPropetyX4::file_;　ロードした画像ファイルを格納する変数
 
-DevicePropertyX1とGraphicPropertyX4のメンバ変数を設定した後、NyaDevice::Attack14()
-の第一引数と第二引数に渡す。第三引数にはeOBJECTの値を渡して攻撃処理のオブジェクトタイプを指定する。Act関数は毎フレーム呼び出されるので、count_frame_を60で剰余を取れば60フレーム毎に攻撃処理をすることができる。
+DevicePropertyX1とGraphicPropertyX4のメンバを設定後、NyaDevice::Attack14()の第一引数と第二引数に渡す。第三引数にはeOBJECTの値を渡して攻撃処理のオブジェクトタイプを指定する。Act関数は毎フレーム呼び出されるので、count_frame_を60で剰余を取れば60フレーム毎に攻撃処理をすることができる。
 
 <pre><code>#include "H2NLIB.h"
 #include "TeemoTarget.h"
@@ -109,12 +122,13 @@ void TeemoTarget::Draw(void)
 	NyaGraphic::Draw(main_.gpx_, eOBJECT::TARGET1);
 }</code></pre>
 
-AddTarget()を使用してMissionにtargetを追加する。
-<br>
-AddTarget()の引数:
-# targetの処理開始時間(単位は秒)
-# targetの処理終了時間(単位は秒)
-# 追加するtarget
+TeemoMission::Create()からMissionにtargetを追加する。targetの追加にはNyaMission::AddTarget()を使用する。
+
+NyaMission::AddTarget()のプロトタイプ:
+void NyaMission::AddTarget(int start_time_sec, int end_time_sec, NyaTarget* target);
+* start_time_sec;　targetの処理開始時間(単位は秒)
+* end_time_sec;　targetの処理終了時間(単位は秒)
+* target;　追加するtarget
 
 <pre><code>#include "TeemoMission.h"
 #include "TeemoTarget.h"
