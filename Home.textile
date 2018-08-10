@@ -9,4 +9,20 @@
 *ゲームのダウンロード*
 "https://drive.google.com/open?id=1r4RqctiBiqTKcxMvpTM2AjVvpGm-rQL2":https://drive.google.com/open?id=1r4RqctiBiqTKcxMvpTM2AjVvpGm-rQL2
 
+**操作方法
+[Q] … 攻撃
+[W] … 低速移動
+[R] … ウルト発動
+[E] … 使用しない
+[space] … スキル変更
+[enter] … 選択決定
+[esc] … ゲーム終了
+
+Tips
+スキルEを選択し、ステージ最初の敵を1体倒すことでスキルRをlv1上げることが出来る。移動速度の調整に使える。
+残機はステージをクリアする毎に1増える。
+コンテニューするとエンディングは見られない。
+ノーコンクリアを目指そう。
+
 *ライブラリのダウンロード*
+(準備中)
