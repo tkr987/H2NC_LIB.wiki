@@ -36,5 +36,5 @@
 # "back 作成":https://github.com/tkr987/H2NC_LIB/wiki/back-%E4%BD%9C%E6%88%90
 # "event 遷移":https://github.com/tkr987/H2NC_LIB/wiki/event-%E9%81%B7%E7%A7%BB
 
-*詳しい仕様*
+*ライブラリの詳細*
 "http://9871225.web.fc2.com/prog_h2n/index.html":http://9871225.web.fc2.com/prog_h2n/index.html
