@@ -122,7 +122,7 @@ void TeemoTarget::Draw(void)
 	NyaGraphic::Draw(main_.gpx_, eOBJECT::TARGET1);
 }</code></pre>
 
-TeemoMission::Create()からMissionにtargetを追加する。targetの追加にはNyaMission::AddTarget()を使用する。
+TeemoMission::Create()にtargetを追加する処理を記述する。targetの追加にはNyaMission::AddTarget()を使用する。
 
 NyaMission::AddTarget()のプロトタイプ:
 void NyaMission::AddTarget(int start_time_sec, int end_time_sec, NyaTarget* target);
