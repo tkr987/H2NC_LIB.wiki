@@ -10,19 +10,31 @@
 "https://drive.google.com/open?id=1r4RqctiBiqTKcxMvpTM2AjVvpGm-rQL2":https://drive.google.com/open?id=1r4RqctiBiqTKcxMvpTM2AjVvpGm-rQL2
 
 **操作方法
-[Q] … 攻撃
-[W] … 低速移動
-[R] … ウルト発動
-[E] … 使用しない
-[space] … スキル変更
-[enter] … 選択決定
-[esc] … ゲーム終了
+* Q … 攻撃
+* W … 低速移動
+* R … ウルト発動
+* E … 使用しない
+* space … スキル変更
+* enter … 選択決定
+* esc … ゲーム終了
 
-Tips
-スキルEを選択し、ステージ最初の敵を1体倒すことでスキルRをlv1上げることが出来る。移動速度の調整に使える。
-残機はステージをクリアする毎に1増える。
-コンテニューするとエンディングは見られない。
-ノーコンクリアを目指そう。
+**Tips
+* スキルEを選択し、ステージ最初の敵を1体倒すことでスキルRをlv1上げることが出来る。移動速度の調整に使える。
+* 残機はステージをクリアする毎に1増える。
+* コンテニューするとエンディングは見られない。
+* ノーコンクリアを目指そう。
 
 *ライブラリのダウンロード*
 (準備中)
+
+*ライブラリの説明*
+# "mission 作成":https://github.com/tkr987/H2NC_LIB/wiki/mission-%E4%BD%9C%E6%88%90
+# "user 作成":https://github.com/tkr987/H2NC_LIB/wiki/user-%E4%BD%9C%E6%88%90
+# "target 作成":https://github.com/tkr987/H2NC_LIB/wiki/target-%E4%BD%9C%E6%88%90
+# "collision 実装":https://github.com/tkr987/H2NC_LIB/wiki/collision-%E5%AE%9F%E8%A3%85
+# "effect 実装":https://github.com/tkr987/H2NC_LIB/wiki/effect-%E5%AE%9F%E8%A3%85
+# "back 作成":https://github.com/tkr987/H2NC_LIB/wiki/back-%E4%BD%9C%E6%88%90
+# "event 遷移":https://github.com/tkr987/H2NC_LIB/wiki/event-%E9%81%B7%E7%A7%BB
+
+*詳しい仕様*
+http://9871225.web.fc2.com/prog_h2n/index.html
