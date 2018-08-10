@@ -62,6 +62,7 @@ Userクラスを定義したらNyaMission::AddUser()を使ってMissionクラス
 NyaMission::AddUser()のプロトタイプ:
 void NyaMission::AddUser(HNLIB::NyaUser* user);
 * user;　登録するuser
+
 作成するmissionが1つだけだったり、次のmissionにデータを引き継がないときはClear系関数を使って追加したオブジェクトを削除する。
 
 NyaMission::ClearUser()のプロトタイプ:
