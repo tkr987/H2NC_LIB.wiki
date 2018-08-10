@@ -37,4 +37,4 @@
 # "event 遷移":https://github.com/tkr987/H2NC_LIB/wiki/event-%E9%81%B7%E7%A7%BB
 
 *詳しい仕様*
-http://9871225.web.fc2.com/prog_h2n/index.html
+"http://9871225.web.fc2.com/prog_h2n/index.html":http://9871225.web.fc2.com/prog_h2n/index.html
