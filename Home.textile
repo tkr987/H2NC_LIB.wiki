@@ -18,6 +18,10 @@
 * enter … 選択決定
 * esc … ゲーム終了
 
+*スキルの変化*
+スキルQやスキルWを選択して経験値を得てレベルアップすると攻撃が変化する。
+!https://github.com/tkr987/H2NC_LIB/blob/master/wiki_image/attack.png(attack)!
+
 *Tips*
 * スキルEを選択し、ステージ最初の敵を1体倒すことでスキルRをlv1上げることが出来る。移動速度の調整に使える。
 * 残機はステージをクリアする毎に1増える。
