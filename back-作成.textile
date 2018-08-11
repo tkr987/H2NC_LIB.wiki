@@ -14,7 +14,6 @@ private:
 };</code></pre>
 
 <pre><code>#include "TeemoBack.h"
-#include "TeemoEnum.h"
 using namespace HNLIB;
 
 TeemoBack::TeemoBack()
