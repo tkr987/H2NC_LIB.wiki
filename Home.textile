@@ -32,7 +32,8 @@
 happy 2 nya C++ DXLIB STG wrapperは汎用ゲームライブラリDXLIBのSTG特化型wrapperです。
 H2Nライブラリは64bitの環境で使用してください。32bit版は用意してません。
 H2NライブラリはオープンソースのDXLIBを利用します（DXLIB同梱済み）。
-IDEの環境設定はDXLIBと同じようにすればH2Nライブラリも使えます("DXLIBの環境設定方法":http://dxlib.o.oo7.jp/dxuse.html)。
+IDEの環境設定はDXLIBと同じようにすればH2Nライブラリも使えます。
+"DXLIBの環境設定方法":http://dxlib.o.oo7.jp/use/dxuse_vscom2017.html
 
 *ライブラリのダウンロード*
 "https://drive.google.com/open?id=1oECR4UTGT5SY2IqBRoESsZ3DmHFSbBJe":https://drive.google.com/open?id=1oECR4UTGT5SY2IqBRoESsZ3DmHFSbBJe
