@@ -36,7 +36,7 @@ IDEの環境設定はDXLIBと同じようにすればH2NCライブラリも使�
 "DXLIBの環境設定方法":http://dxlib.o.oo7.jp/use/dxuse_vscom2017.html
 
 *ライブラリのダウンロード*
-"https://drive.google.com/open?id=1oECR4UTGT5SY2IqBRoESsZ3DmHFSbBJe":https://drive.google.com/open?id=1oECR4UTGT5SY2IqBRoESsZ3DmHFSbBJe
+"https://drive.google.com/open?id=1bYu9HoTjolOzjASSA6PisHKYXeylt1Fy":https://drive.google.com/open?id=1bYu9HoTjolOzjASSA6PisHKYXeylt1Fy
 
 *ライブラリの使用方法*
 # "mission 作成":https://github.com/tkr987/H2NC_LIB/wiki/mission-%E4%BD%9C%E6%88%90
