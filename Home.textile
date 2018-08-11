@@ -32,7 +32,7 @@
 happy 2 nya C++ DXLIB STG wrapperは汎用ゲームライブラリDXLIBのSTG特化型wrapperです。
 
 *ライブラリのダウンロード*
-(準備中)
+"https://drive.google.com/open?id=1oECR4UTGT5SY2IqBRoESsZ3DmHFSbBJe":https://drive.google.com/open?id=1oECR4UTGT5SY2IqBRoESsZ3DmHFSbBJe
 
 *ライブラリの使用方法*
 # "mission 作成":https://github.com/tkr987/H2NC_LIB/wiki/mission-%E4%BD%9C%E6%88%90
