@@ -33,9 +33,9 @@ main関数でゲームシステム制御クラスH2NLIB::NyaWinodowのインス�
 <pre><code>#include "HNLIB.h"
 #include "TeemoMission.h"
 // H2Nライブラリを使用する
-#pragma comment(lib, "h2n_lib.lib")
+#pragma comment(lib, "h2nc_lib.lib")
 // デバッグモードでビルドするとき
-//#pragma comment(lib, "h2n_lib_debug.lib") 
+//#pragma comment(lib, "h2nc_lib_debug.lib") 
 
 using namespace H2NLIB;
 
