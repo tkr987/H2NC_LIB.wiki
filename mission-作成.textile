@@ -37,7 +37,7 @@ main関数でゲームシステム制御クラスH2NLIB::NyaWinodowのインス�
 // デバッグモードでビルドするとき
 //#pragma comment(lib, "h2nc_lib_debug.lib") 
 
-using namespace H2NLIB;
+using namespace HNLIB;
 
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {
