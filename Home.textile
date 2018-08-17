@@ -6,8 +6,11 @@
 *ゲーム紹介動画*
 "happy 2 nya C++ DXLIB STG wrapper PV":http://nico.ms/sm33665497
 
-*ゲームのダウンロード*
-"https://drive.google.com/open?id=1IuRUApSR3nUVlwAdNKv1IuCWdYAO7kTb":https://drive.google.com/open?id=1IuRUApSR3nUVlwAdNKv1IuCWdYAO7kTb
+*ゲームのダウンロード (ZIP)*
+"https://drive.google.com/open?id=1zFul9md90b18kCuYNNDRPERk__8eEy2D":https://drive.google.com/open?id=1zFul9md90b18kCuYNNDRPERk__8eEy2D
+
+*ゲームのダウンロード (RAR)*
+"https://drive.google.com/open?id=1_5LTC1TmbmAHvjnMKCfyfXQBfKT7dhDB":https://drive.google.com/open?id=1_5LTC1TmbmAHvjnMKCfyfXQBfKT7dhDB
 
 *操作方法*
 * Q … 攻撃
