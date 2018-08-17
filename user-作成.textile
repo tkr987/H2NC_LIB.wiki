@@ -1,4 +1,4 @@
-基底クラスのH2NLIB::NyaUserを継承してuserクラスのヘッダファイルを作成する。画像の表示をするためにH2NLIB::GraphicPropertyX4型の変数をメンバに加える。
+基底クラスのHNLIB::NyaUserを継承してuserクラスのヘッダファイルを作成する。画像の表示をするためにHNLIB::GraphicPropertyX4型の変数をメンバに加える。
 
 Property系クラスの説明:
 Property系クラスは描画関数NyaGraphic::Draw()やサウンド関数NyaSound::Play()のパラメータとしての役割を持つ。ただし、Property系クラスのメンバ変数を設定するだけでは反映されない。Property系クラスはメンバ変数を設定した後、NyaGraphicクラスのメンバ関数やNyaSoundクラスのメンバ関数の引数として渡したとき初めて反映される。
@@ -6,7 +6,7 @@ Property系クラスは描画関数NyaGraphic::Draw()やサウンド関数NyaSou
 <pre><code>#pragma once
 #include "h2nlib.h"
 
-class TeemoUser : public H2NLIB::NyaUser
+class TeemoUser : public HNLIB::NyaUser
 {
 public:
 	H2NLIB::GraphicPropertyX4* gpx_;
@@ -36,7 +36,7 @@ void NyaGraphic::LoadGraphicFile(std::string pass, HNLIB::GraphicFile* file);
 * file;　ロードした画像データを格納する構造体
 
 <pre><code>#include "TeemoUser.h"
-using namespace H2NLIB;
+using namespace HNLIB;
 
 TeemoUser::TeemoUser()
 {
@@ -70,7 +70,7 @@ void NyaMission::ClearUser(void);
 
 <pre><code>#include "TeemoMission.h"
 #include "TeemoUser.h"
-using namespace H2NLIB;
+using namespace HNLIB;
 
 void TeemoMission::Create(void)
 {
