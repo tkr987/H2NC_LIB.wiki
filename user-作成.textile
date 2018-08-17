@@ -4,7 +4,7 @@ Property系クラスの説明:
 Property系クラスは描画関数NyaGraphic::Draw()やサウンド関数NyaSound::Play()のパラメータとしての役割を持つ。ただし、Property系クラスのメンバ変数を設定するだけでは反映されない。Property系クラスはメンバ変数を設定した後、NyaGraphicクラスのメンバ関数やNyaSoundクラスのメンバ関数の引数として渡したとき初めて反映される。
 
 <pre><code>#pragma once
-#include "h2nlib.h"
+#include "HNLIB.h"
 
 class TeemoUser : public HNLIB::NyaUser
 {
