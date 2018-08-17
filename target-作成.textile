@@ -3,7 +3,7 @@
 <pre><code>#pragma once
 #include "NyaTarget.h"
 
-namespace H2NLIB
+namespace HNLIB
 {
 	class DevicePropertyX1;
 	class GraphicPropertyX4;
@@ -66,10 +66,10 @@ NyaDevice::Attack14()にはDevicePropertyX1とGraphicPropertyX4を引数に渡�
 
 DevicePropertyX1とGraphicPropertyX4のメンバを設定後、NyaDevice::Attack14()の第一引数と第二引数に渡す。第三引数にはeOBJECTの値を渡して攻撃処理のオブジェクトタイプを指定する。Act関数は毎フレーム呼び出されるので、count_frame_を60で剰余を取れば60フレーム毎に攻撃処理をすることができる。
 
-<pre><code>#include "H2NLIB.h"
+<pre><code>#include "HNLIB.h"
 #include "TeemoTarget.h"
 using namespace std;
-using namespace H2NLIB;
+using namespace HNLIB;
 
 TeemoDevice::TeemoDevice()
 {
@@ -133,7 +133,7 @@ void NyaMission::AddTarget(int start_time_sec, int end_time_sec, NyaTarget* targ
 <pre><code>#include "TeemoMission.h"
 #include "TeemoTarget.h"
 #include "TeemoUser.h"
-using namespace H2NLIB;
+using namespace HNLIB;
 
 void TeemoMission::Create(void)
 {
