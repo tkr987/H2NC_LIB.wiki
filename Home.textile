@@ -11,6 +11,9 @@
 *ゲームのダウンロード (RAR)*
 "https://drive.google.com/open?id=1_5LTC1TmbmAHvjnMKCfyfXQBfKT7dhDB":https://drive.google.com/open?id=1_5LTC1TmbmAHvjnMKCfyfXQBfKT7dhDB
 
+* クリアする人がいないため、リプレイ動画を公開しました。
+"https://www.youtube.com/watch?v=Nrw8s_tCYDE":https://www.youtube.com/watch?v=Nrw8s_tCYDE
+
 *操作方法*
 * Q … 攻撃
 * W … 低速移動
